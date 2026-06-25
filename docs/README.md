@@ -55,8 +55,17 @@ system. All durable state lives in these docs.
 13. [12-cross-model.md](12-cross-model.md) — Opus 85% / Sonnet 61% / Haiku 37%
     first-try; failures form capability LAYERS → per-model skills.
 14. [13-treatment-proof.md](13-treatment-proof.md) — **VALIDATION**: per-model skills
-    flip the failures (with-skill clean: Opus 92%, Sonnet 90%, Haiku 67%); caught &
-    fixed the weak revert line.
+    flip the failures (v2: Opus 0 residual, Sonnet 4, Haiku 22); caught & fixed the
+    weak revert line.
+15. [14-jj-improvements-prioritized.md](14-jj-improvements-prioritized.md) — bang-for-buck
+    jj-side fixes (error hints, not aliases), grounded in the observed errors.
+16. [15-grounded-writeup.md](15-grounded-writeup.md) — the economics: base version,
+    the recovery tax (1.6–2.2× round-trips), and what the skills buy, quantified.
+17. [16-findings.md](16-findings.md) — **consolidated findings**: what was measured,
+    results, the recovery tax, what the skill fixes (the standalone findings writeup).
+18. [17-arguments-and-jj-asks.md](17-arguments-and-jj-asks.md) — **the position/debate**:
+    discoverability framing, the narrow jj ask (teach the correct next step, not aliases),
+    the steelmanned maintainer case, and where the line falls (jj#9700 vs jj#7389).
 
 ## Deliverable: the skill — **v2 FINAL** (per-model, evidence + treatment validated)
 > v2 = oracle-fairness fixes (accept valid/short options) + sharpened wording.
