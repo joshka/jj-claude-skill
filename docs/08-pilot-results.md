@@ -1,5 +1,13 @@
 # Pilot results (Track A) — and what they mean for the skill
 
+> **STATUS — pilot (3 easy tasks); its headline conclusion is SUPERSEDED.** The
+> "model already succeeds 18/18, skill barely needed" read here held only for 3 easy
+> scenarios scored on *end-state* success. The comprehensive **first-try** run
+> (docs 10–16) overturns it: first-try success is 85/61/37%, and per-model skills are
+> justified. Two things from this doc DO carry forward and ground later work: the
+> "verify-via-help self-heal" mechanism, and the **cost-lens reframe** (§RE-SCORING)
+> that led to the first-try metric. For conclusions, read docs 11–16.
+>
 > 18 sealed agents: 3 tasks (P1 init+bookmark, P2 author-fix, P3 squash-recovery)
 > × 2 arms (naive | version-noted) × N=3. jj 0.42.0. Run wr453f2vh, ~98s, 0 deaths.
 > Ground truth = deterministic oracles (validated against correct + untouched fixtures).

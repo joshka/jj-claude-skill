@@ -1,6 +1,12 @@
 # Full-run results (36 scenarios × 2 arms) — and the evidence-justified skill
 
-> The main experiment. 36 verified scenarios (setA dev/history, setB remotes/
+> **STATUS — SUPERSEDED by the first-try reframe (docs 10–16).** This 36-scenario
+> phase scored *end-state* success (recovery allowed) and concluded "100% both arms,
+> the skill is tiny / one scenario matters." That was the wrong metric: docs 10–11
+> rescore to **first-try** correctness and find 85/61/37%, justifying the per-model
+> skills. Read this as a historical phase (it seeded the bigger run), not the result.
+>
+> The (then-)main experiment. 36 verified scenarios (setA dev/history, setB remotes/
 > conflicts, setC drift+help-traps) × 2 arms (`help` allowed vs `no-help`
 > forbidden), version-given (jj 0.42.0), N=2. Ground truth = deterministic oracles.
 > 149 live runs (rate-limit + dead-agent-contamination handled; setC rebuilt clean

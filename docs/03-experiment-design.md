@@ -6,6 +6,11 @@
 > evidence, not guessed.
 >
 > Date: 2026-06-25 · Target binary: jj 0.42.0
+>
+> **Later reframed:** the *metric* here ("fewest failed commands" / end-state success)
+> was superseded by **first-try correctness** (docs 08 §RE-SCORING, 10) and the
+> realistic baseline became **help-allowed** (doc 15). The A/B harness, the sealed-
+> prompt + oracle design, and the contamination controls all still stand.
 
 ---
 

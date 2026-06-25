@@ -6,6 +6,10 @@
 > so the eventual skill can correct exactly those gaps.
 >
 > Date of record: 2026-06-25
+>
+> **Relates:** this is *pre-verification belief*, not fact — each assumption is checked
+> against the real binary in doc 01 (the status column here is updated from that).
+> Foundational; not superseded.
 
 ## The headline meta-finding
 

@@ -23,6 +23,21 @@ system. All durable state lives in these docs.
 
 ## Docs (read in order)
 
+> **Reading guide.** These are roughly chronological, and the experiment's conclusions
+> *evolved* — so a few early docs are superseded. Each superseded doc carries a **STATUS**
+> banner at its top pointing forward; you won't be left believing a corrected claim.
+>
+> - **Just the results →** [16 findings](16-findings.md), then [15 economics](15-grounded-writeup.md).
+> - **The jj-side position →** [17 arguments](17-arguments-and-jj-asks.md), then [14 fixes](14-jj-improvements-prioritized.md).
+> - **How it was built & validated →** 03 (design), 10–13 (comprehensive run + proof).
+>
+> Phase map: **00–02** foundation (stale-knowledge baseline, verified vs the binary) ·
+> **03–07** design + scenario generation · **08–09** pilot / 36-scenario phase using an
+> *end-state* metric — **conclusions SUPERSEDED** · **10–13** the comprehensive
+> **first-try** run, per-model skills, and the v2 treatment proof (**the current
+> results**) · **14–17** synthesis (jj fixes, economics, findings, position) · **06** is
+> a living contributor-facing rough-edges list.
+
 1. [00-baseline-knowledge.md](00-baseline-knowledge.md) — what Claude's
    out-of-the-box knowledge *believed* before checking (the control sample).
    Headline: Claude's jj knowledge is ~14 versions / ~14 months stale.
@@ -43,10 +58,11 @@ system. All durable state lives in these docs.
    Populated further from naive-arm failures (triage: stale-knowledge vs jj rough edge).
 8. [07-scenario-library.md](07-scenario-library.md) — richer real-dev scenarios
    (remotes via local bare repo, conflicts, rebase, volatile push) — built by Track B.
-9. [08-pilot-results.md](08-pilot-results.md) — pilot found the model already
-   succeeds (18/18) and self-heals via `jj help`; reframed metric to latency/tax.
-10. [09-full-run-results.md](09-full-run-results.md) — 36-scenario A/B (help vs
-    no-help): 100% end-state success; cost on ONE scenario. (Superseded by phase 3.)
+9. [08-pilot-results.md](08-pilot-results.md) — **(SUPERSEDED — pilot, 3 easy tasks)**
+   found the model "already succeeds 18/18"; its conclusion is overturned by 10–16, but
+   it seeded the cost-lens/first-try reframe.
+10. [09-full-run-results.md](09-full-run-results.md) — **(SUPERSEDED — end-state metric)**
+    36-scenario A/B claiming 100%/"skill is tiny"; the first-try rescore (11–16) replaces it.
 11. [10-comprehensive-coverage.md](10-comprehensive-coverage.md) — phase-3 plan:
     first-try metric, ~216 scenarios across 13 families, shell-escaping, megamerge,
     git-idioms, pager rule. Sources: jj source clone + Corbrey/Klabnik.
@@ -89,13 +105,14 @@ system. All durable state lives in these docs.
   / the binary's hints (which are excellent and version-accurate).
 - Document deltas (where Claude was wrong/stale), not a from-scratch jj tutorial.
 
-## Worklist (next)
+## Status
 
-- [ ] Git remotes: `jj git remote add` / `fetch` / `push`, bookmark tracking,
-      push blocked for empty identity.
-- [ ] Conflicts: first-class conflicts + `jj resolve`.
-- [ ] Revsets/filesets in practice.
-- [ ] op-targeting for `jj undo` / `jj op restore`.
-- [ ] colocated vs non-colocated comparison.
-- [ ] Mine changelog 0.37→0.42 (post-cutoff) + 0.28→0.37 for breaking changes.
-- [ ] Draft AGENTS.md/CLAUDE.md guidance, then a skill.
+The experiment is **complete**: 216 scenarios across 13 families × 3 models, per-model
+skills (v2) validated by treatment + skill+help runs, plus jj-side suggestions and the
+write-ups. Current results live in **16 (findings)** and **15 (economics)**; the position
+in **17**. (This worklist was the early plan — all of it landed; kept only as the entry
+point.)
+
+Possible next steps (not done): re-run the harness on a non-Claude model (e.g. GPT-5.x)
+or a new Claude release; treatment-test the always-on core in live sessions; land the
+jj error-hint fixes (jj#9700 + the docs/14 list).

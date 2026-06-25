@@ -1,5 +1,9 @@
 # Pilot spec — 3 flagship tasks (one per tier)
 
+> **Status: pilot (3 tasks).** Its *scope* is superseded by the 216-scenario
+> comprehensive run (docs 10–13); kept as the harness-validation record and the task
+> format (sealed intent + fixture + oracle) that everything later reuses.
+>
 > Validates the harness + contamination controls before the full matrix.
 > Each task = (deterministic setup) + (sealed intent prompt, NO jj verbs) +
 > (machine-checkable oracle) + (the specific drift it targets, from doc 04).

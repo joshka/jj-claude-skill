@@ -1,5 +1,9 @@
 # Treatment-arm proof — do the per-model skills fix the failures?
 
+> **The "v2 (FINALIZED)" section below is the current result; the v1 numbers above it
+> are superseded by it** (v2 = oracle-fairness fixes + sharpened wording). The realistic
+> skill+help economics are in doc 15 §4 / doc 16.
+>
 > Method: for each model, re-run ONLY its baseline first-try failures, this time with
 > that model's skill prepended to the prompt (still no-help). Since every scenario in
 > the run was a baseline failure, the with-skill first-try-clean rate IS the flip rate.

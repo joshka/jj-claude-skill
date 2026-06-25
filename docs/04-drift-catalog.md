@@ -5,6 +5,10 @@
 > Purpose: (1) seed Tier-2 adversarial tasks objectively, (2) supply volatility/
 > version tags for the Justification Ledger, (3) correct Claude's stale knowledge.
 >
+> **A few changelog-derived entries were later corrected by direct testing** — see
+> doc 06 (e.g. `jj rebase -d` is hidden from `--help` but still works; the revset
+> `name@remote` still resolves — only the track/untrack *arg* form was deprecated).
+>
 > **Big realization:** staleness isn't only *post*-cutoff. Several of these landed
 > *before* the Jan 2026 cutoff (e.g. colocate-default in 0.34, Oct 2025) yet Claude
 > still doesn't reliably know them. So "verify, don't recall" applies broadly.

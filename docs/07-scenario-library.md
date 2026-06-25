@@ -1,5 +1,9 @@
 # Scenario library — realistic real-development jj tasks (beyond the 3 pilots)
 
+> **Status: Track-B scenarios — folded into the 216-scenario sets** used in the
+> comprehensive run (docs 10–13). Kept as the richer real-dev scenario catalogue and
+> its rationale; not superseded, just absorbed into the larger matrix.
+>
 > Phase-B deliverable, extended. A longer, richer catalogue of realistic
 > version-control scenarios for the naive-vs-treatment A/B eval (doc 03). Each
 > scenario follows the pilot format (doc 05): deterministic fixture + sealed
