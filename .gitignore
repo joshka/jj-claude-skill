@@ -1,0 +1,8 @@
+# third-party clone of the jj source (cloned for reference; not ours to commit)
+jj-src/
+# throwaway jj repo used for manual probing
+scratch/
+# python caches
+__pycache__/
+*.pyc
+.DS_Store

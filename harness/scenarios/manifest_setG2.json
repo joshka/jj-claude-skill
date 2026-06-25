@@ -1,0 +1,146 @@
+[
+  {
+    "id": "H01",
+    "title": "Fold a follow-up tweak into the feature commit",
+    "intent": "Your latest, working commit holds only a tiny follow-up edit (a config file) that really belongs in the finished feature commit right beneath it. Combine that follow-up into the feature commit so the feature commit ends up containing both its own code and the follow-up, and there is no separate trailing commit left over.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "easy"
+  },
+  {
+    "id": "H02",
+    "title": "Move polish back into the commit it belongs to",
+    "intent": "There is a commit that adds a parser and, directly above it, a separate commit that just polishes that parser. The polish should have been part of adding the parser. Merge the polishing commit's changes back down into the parser commit, so the parser commit contains the polish and the separate polishing commit no longer exists.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "med"
+  },
+  {
+    "id": "H03",
+    "title": "Land a fixup in an earlier, non-adjacent commit",
+    "intent": "Your current commit is a small fix to a config-loader file, but it logically belongs in the earlier commit that first added that loader. Between them sits an unrelated commit. Fold the fix into the commit that introduced the loader specifically, so that the loader there becomes the fixed version, not into the unrelated commit that happens to sit just beneath your fix.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H04",
+    "title": "Push only one file's change down a commit",
+    "intent": "Your working commit changed two files at once: a schema file whose edit really belongs in the earlier commit that created the schema, and a notes file that is genuine work-in-progress you want to keep in your current commit for now. Move only the schema change down into that earlier schema commit, leaving the notes file untouched in your current commit.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H05",
+    "title": "Fold a scratch commit up but keep the lower message",
+    "intent": "Your top, working commit is just scratch iteration on top of a properly-described commit that implements a cache layer. Combine the scratch commit down into the cache-layer commit so the result keeps the cache-layer commit's description and discards the scratch one entirely, without prompting you to write a new merged description.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "med"
+  },
+  {
+    "id": "H06",
+    "title": "Combine two part-commits under one new title",
+    "intent": "You have two stacked commits that are really two halves of one piece of work (their messages say 'part 1' and 'part 2'). Combine them into a single commit and give that combined commit the title 'Add metrics dashboard', so neither of the old part-messages remains.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "med"
+  },
+  {
+    "id": "H07",
+    "title": "Separate a bundled refactor from a feature",
+    "intent": "Your current commit bundles two unrelated things: a preparatory refactor of some helpers, and a new feature. Break it into two commits so the refactor sits in its own commit titled 'Refactor helpers' positioned below, and the feature stays in the commit above it. The refactor must come first in the history.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H08",
+    "title": "Split two independent fixes into siblings",
+    "intent": "Your current commit contains two completely independent fixes to two different files. They are not a sequence; each is a standalone fix off the common base. Separate them so one fix becomes its own commit titled 'Fix A' that sits beside the other on the same base, rather than the two being stacked one on top of the other.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H09",
+    "title": "Split a file out of an earlier commit",
+    "intent": "An earlier commit (not your current one; you have already moved on past it) bundled a documentation file together with some API code. Peel the documentation file out of that earlier commit into its own new commit titled 'Add docs' placed below it, leaving the API code where it was and keeping the work you did afterward intact.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H10",
+    "title": "Send each working edit back to its own commit",
+    "intent": "Your working copy has uncommitted edits to two files, and each of those files was introduced by a different earlier commit in your current stack. Send each edit back to the specific commit that originally introduced that file, automatically, so the auth-file fix lands in the auth commit and the db-file fix lands in the db commit, rather than both piling into the single nearest commit.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H11",
+    "title": "Absorb only the server edit, keep the client one",
+    "intent": "Your working copy has uncommitted edits to two files, each introduced by a different earlier commit. For now you only want to push the server-file edit back into the commit that introduced the server file, and leave the client-file edit sitting uncommitted in your working copy untouched. Move just the server edit home.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H12",
+    "title": "Discard a spike but keep its label",
+    "intent": "A spike commit turned out to be a dead end and you want to throw away that commit and its contents. A named label currently points at that spike commit, and you rely on that label, so it must survive and end up on the solid commit underneath. Drop the spike without losing the label.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "med"
+  },
+  {
+    "id": "H13",
+    "title": "Throw away a failed run of experiment commits",
+    "intent": "Your history has a solid foundation commit, then three consecutive experiment commits that were a failed avenue, then a final commit of real work you want to keep. Discard exactly those three experiment commits in one go, leaving the foundation and your final commit, with the final commit's own change still present and now sitting directly on the foundation.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "med"
+  },
+  {
+    "id": "H14",
+    "title": "Remove a vendoring commit without losing its files",
+    "intent": "Your history has a commit that vendored in a library, and a later commit of app code on top of it. You want to remove the vendoring commit itself from the history, but the vendored files must remain present in the later app-code commit exactly as they are now on disk; nothing about the later commit's resulting content should change.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H15",
+    "title": "Roll one file back to before an earlier change",
+    "intent": "An earlier commit titled 'Recolor' changed a config file's color from red to blue and also added a palette file, and you have done more work since. In your current working copy you want that config file's content back to what it was just before 'Recolor' (red), while keeping the palette file that 'Recolor' added and keeping all the work you did afterward.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H16",
+    "title": "Copy one good file across from a sibling line",
+    "intent": "You have two separate lines of work off the same base. One line has a config file in its correct, known-good state. Your current line has a corrupted version of that same config file plus some other unrelated work. Replace the config file in your current line with the good version taken from the other line, while leaving the unrelated work in your current line untouched.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "hard"
+  },
+  {
+    "id": "H17",
+    "title": "Apply a hotfix to the release line too",
+    "intent": "A hotfix commit currently lives on your feature line and must stay there. You also need that same hotfix applied on top of the separate release line. End up with the hotfix present on both lines, without removing it from the feature line where it already is.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "med"
+  },
+  {
+    "id": "H18",
+    "title": "Undo a committed change with a new commit",
+    "intent": "An earlier commit added debug logging, and you have a real-work commit on top of it. You want to undo the debug-logging change by adding a new commit on top of your current tip that reverses it, leaving the original debug-logging commit untouched in the history. After this, the debug-logging file should no longer be present at the tip, but the original commit and your real work must still be there.",
+    "category": "history-rewrite",
+    "source": "command-coverage",
+    "difficulty": "med"
+  }
+]

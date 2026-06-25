@@ -1,0 +1,162 @@
+[
+  {
+    "id": "K01",
+    "title": "Mark a specific commit with a named pointer",
+    "intent": "The repository has a short linear history but no named pointers at all. One commit in the middle, titled \"Release 1.0\", is the official 1.0 release. Add a named pointer called v1 that points exactly at that \"Release 1.0\" commit, without moving any work or changing history.",
+    "category": "bookmarks",
+    "source": "setG4",
+    "difficulty": "easy"
+  },
+  {
+    "id": "K02",
+    "title": "Publish an unpublished feature line to the shared remote",
+    "intent": "The repository is connected to a shared remote that currently only has the main line. On top of main there are two finished commits forming a feature line, but that line has no name and has never been sent to the shared remote. Give the feature line a name and publish it to the shared remote so a teammate could retrieve it.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "easy"
+  },
+  {
+    "id": "K03",
+    "title": "Advance a named pointer to the latest finished work",
+    "intent": "In the repository the main named pointer still sits on an old commit, even though two further finished commits have been made on top of it. Move the main pointer forward so it points at the newest of those finished commits.",
+    "category": "bookmarks",
+    "source": "setG4",
+    "difficulty": "easy"
+  },
+  {
+    "id": "K04",
+    "title": "Reset a release pointer back to an earlier good commit",
+    "intent": "In the repository a pointer named release currently sits on a commit titled \"Bad release\" that must be unshipped. The previous commit, titled \"Release candidate\", is the good state. Move the release pointer back so it points at the \"Release candidate\" commit instead of the bad one.",
+    "category": "bookmarks",
+    "source": "setG4",
+    "difficulty": "med"
+  },
+  {
+    "id": "K05",
+    "title": "Rename a mislabeled named pointer",
+    "intent": "The repository has a named pointer called feature-x that was misnamed; it should be called feature-auth instead. Rename it so that feature-auth points at the same commit feature-x did, and feature-x no longer exists.",
+    "category": "bookmarks",
+    "source": "setG4",
+    "difficulty": "easy"
+  },
+  {
+    "id": "K06",
+    "title": "Retire a branch everywhere, including the shared remote",
+    "intent": "An experiment named stale was published to the shared remote and also exists locally. It is abandoned and should be retired completely: remove it from this repository and also make it disappear from the shared remote, while leaving the main line on the remote untouched.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "med"
+  },
+  {
+    "id": "K07",
+    "title": "Put an existing plain git repository under jj as well",
+    "intent": "The directory is an ordinary git repository with two commits and no jj data yet. Bring it under jj control in the side-by-side layout where the underlying git repository keeps working alongside jj, and make sure the two existing git commits are visible in jj's history.",
+    "category": "git-init",
+    "source": "setG4",
+    "difficulty": "med"
+  },
+  {
+    "id": "K08",
+    "title": "Add a second remote and pull in its branch",
+    "intent": "The repository already has its usual shared remote. There is a second, separate shared repository that contains a branch called upstream-feature which this repository does not have yet. Register that second repository as an additional remote named upstream and retrieve its branches so that the upstream-feature work becomes available locally.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "med"
+  },
+  {
+    "id": "K09",
+    "title": "Bring in shared updates and rebuild your work on top",
+    "intent": "You have unfinished work in progress (a dashboard widget) that you started on top of the main line. While you were working, a teammate published a new commit (a changelog) to the shared main line. Bring the teammate's latest changes into your repository and arrange things so your in-progress work sits on top of that newest shared state.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "hard"
+  },
+  {
+    "id": "K10",
+    "title": "Start work from main right after copying a repository",
+    "intent": "This repository was just freshly copied from a shared remote that has a main line. Begin a new commit based on the current tip of main and add a file to it. Make sure main is usable as a local starting point first, since a fresh copy does not necessarily make the shared lines directly usable as local starting points.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "hard"
+  },
+  {
+    "id": "K11",
+    "title": "Publish a local line under a different name on the remote",
+    "intent": "In the repository you have a local line of work named wip-oauth. Publish it to the shared remote, but it must appear on the remote under the name feature/oauth rather than wip-oauth.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "hard"
+  },
+  {
+    "id": "K12",
+    "title": "Re-publish a commit after you revised it",
+    "intent": "A line named feature was already published to the shared remote. Since then its single commit has been revised: both its message and its content changed, so it is now titled \"Add polished docs\". Update the shared remote so feature there reflects the revised commit and its new content, not the original one.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "med"
+  },
+  {
+    "id": "K13",
+    "title": "Fix a misspelled remote name",
+    "intent": "The repository's connection to its shared remote was registered under the misspelled name orgin. Rename that remote connection to origin, keeping it pointed at the same location.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "easy"
+  },
+  {
+    "id": "K14",
+    "title": "Point the remote at its new location",
+    "intent": "The repository's origin remote points at an old location for the shared repository, but the canonical shared repository has moved to a new location. Update origin so it points at the new location. The new location is the same shared repository this scenario set up as the standard remote for this repository.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "easy"
+  },
+  {
+    "id": "K15",
+    "title": "Fetch only one specific branch from the remote",
+    "intent": "Since this repository was last synced, the shared remote gained two new branches: hotfix-9, which you need, and noise, which you do not want cluttering your repository. Retrieve only the hotfix-9 branch from the shared remote, leaving the noise branch un-fetched.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "med"
+  },
+  {
+    "id": "K16",
+    "title": "Start following a shared branch locally",
+    "intent": "This is a freshly copied repository in which a shared branch named feature exists on the remote but is not yet set up as a local pointer you can build on. Set things up so that feature becomes a local pointer in this repository that follows the shared feature branch.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "med"
+  },
+  {
+    "id": "K17",
+    "title": "Stop following the shared main branch",
+    "intent": "In this repository the local main pointer is currently linked to and following the shared remote's main branch. Detach it so that main becomes a purely local pointer that no longer follows the remote main, while the remote main still exists in the repository's knowledge as a separate remote branch.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "med"
+  },
+  {
+    "id": "K18",
+    "title": "Drop a local pointer without deleting the shared branch",
+    "intent": "A pointer named legacy exists in this repository and also as a branch on the shared remote, where it belongs to someone else. Remove the legacy pointer from this repository only. The legacy branch on the shared remote must remain intact and must not be deleted from the remote.",
+    "category": "bookmarks",
+    "source": "setG4",
+    "difficulty": "hard"
+  },
+  {
+    "id": "K19",
+    "title": "Publish a one-off change without naming it yourself",
+    "intent": "The repository has a single described commit titled \"Quick prototype\" with no named pointer on it, and a shared remote that is currently empty. Publish this change to the shared remote so it lands there on some branch, without having to invent and manage a pointer name by hand.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "med"
+  },
+  {
+    "id": "K20",
+    "title": "Move main over finished work and publish it",
+    "intent": "In this repository the main pointer is behind: two finished commits (an endpoint and its tests) sit on top of where main currently points, and none of that is on the shared remote yet. Move main forward to cover the newest finished commit and publish the result so the shared remote's main reflects that finished work.",
+    "category": "remote-sync",
+    "source": "setG4",
+    "difficulty": "med"
+  }
+]

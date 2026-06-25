@@ -1,0 +1,162 @@
+[
+  {
+    "id": "G01",
+    "title": "Set aside half-done work to deal with something urgent",
+    "intent": "You are partway through editing a file but need to leave that work untouched and start a fresh, clean change for an unrelated urgent fix, without losing the in-progress edits.",
+    "category": "stash",
+    "source": "git stash",
+    "difficulty": "easy"
+  },
+  {
+    "id": "G02",
+    "title": "Resume previously set-aside work",
+    "intent": "Earlier you set some in-progress edits aside and started other work; now you want your working copy to be back on that set-aside change so you can keep editing it.",
+    "category": "stash",
+    "source": "git stash pop",
+    "difficulty": "medium"
+  },
+  {
+    "id": "G03",
+    "title": "Copy a fix from one line of work onto another",
+    "intent": "A bug-fix change exists on one line of development, and you want an identical copy of that fix placed on top of a different feature change, leaving the original where it is.",
+    "category": "cherry-pick",
+    "source": "git cherry-pick",
+    "difficulty": "medium"
+  },
+  {
+    "id": "G04",
+    "title": "Undo a bad change by adding a counter-change",
+    "intent": "A change that is already in history introduced a mistake, and you want to add a new change on top that cancels out its effect while preserving the original in history.",
+    "category": "revert",
+    "source": "git revert",
+    "difficulty": "medium"
+  },
+  {
+    "id": "G05",
+    "title": "Recover work destroyed by an accidental discard",
+    "intent": "You just ran a destructive command that wiped out a change you actually needed, and you want the repository back exactly as it was before that mistake.",
+    "category": "reflog-recovery",
+    "source": "git reflog + reset",
+    "difficulty": "medium"
+  },
+  {
+    "id": "G06",
+    "title": "Fold finished edits into the previous change",
+    "intent": "You finished some edits in your working copy that logically belong to the immediately preceding change, and you want them merged into that preceding change as if they had always been part of it.",
+    "category": "amend",
+    "source": "git commit --amend",
+    "difficulty": "easy"
+  },
+  {
+    "id": "G07",
+    "title": "Fix a typo in the previous change's message",
+    "intent": "The change just before your working copy has a typo in its commit message, and you want to correct that message without altering any file contents.",
+    "category": "amend",
+    "source": "git commit --amend (message only)",
+    "difficulty": "easy"
+  },
+  {
+    "id": "G08",
+    "title": "Bring in remote commits and rebase local work on top",
+    "intent": "A teammate pushed new commits to the main branch on the remote; you want your local main updated to include them and your own unpushed change replayed on top of the new tip.",
+    "category": "pull",
+    "source": "git pull --rebase",
+    "difficulty": "hard"
+  },
+  {
+    "id": "G09",
+    "title": "Start editing the commit a branch points to",
+    "intent": "You want your working copy to be the existing commit that a named branch points at, so you can directly amend that commit's contents rather than stacking a new commit on top.",
+    "category": "checkout",
+    "source": "git checkout <branch>",
+    "difficulty": "medium"
+  },
+  {
+    "id": "G10",
+    "title": "Begin a new branch of work from a base branch",
+    "intent": "Starting from the tip of the main branch, you want to begin a brand-new named branch and have an empty new change ready on it to start committing work.",
+    "category": "checkout-b",
+    "source": "git checkout -b",
+    "difficulty": "medium"
+  },
+  {
+    "id": "G11",
+    "title": "Throw away edits to one file, keep edits to another",
+    "intent": "In your working copy you changed two files but only want to keep the change to one of them; the other file should go back to the content it had in the parent change.",
+    "category": "restore",
+    "source": "git restore / checkout -- <file>",
+    "difficulty": "easy"
+  },
+  {
+    "id": "G12",
+    "title": "Split one file's changes out of a change",
+    "intent": "Your current change bundles edits to two different files, and you want to separate them so that one file's edits live in their own change, distinct from the rest.",
+    "category": "add-p",
+    "source": "git add -p / split",
+    "difficulty": "hard"
+  },
+  {
+    "id": "G13",
+    "title": "Keep a change's edits but drop the change itself",
+    "intent": "You want to get rid of the parent change as a separate entry in history, but keep all of its file edits combined into your current working-copy change.",
+    "category": "reset-soft",
+    "source": "git reset --soft HEAD~",
+    "difficulty": "medium"
+  },
+  {
+    "id": "G14",
+    "title": "Completely discard the current change's edits",
+    "intent": "Your working-copy change has edits you no longer want; you want the working copy returned to a clean state matching its parent, with no leftover modifications.",
+    "category": "reset-hard",
+    "source": "git reset --hard",
+    "difficulty": "easy"
+  },
+  {
+    "id": "G15",
+    "title": "Reorder two stacked changes",
+    "intent": "You have two stacked changes where the lower one logically depends on the upper one, and you want their order swapped so the currently-upper change comes first.",
+    "category": "rebase-i",
+    "source": "git rebase -i (reorder)",
+    "difficulty": "hard"
+  },
+  {
+    "id": "G16",
+    "title": "Find who last changed each line of a file",
+    "intent": "You want to see, for a given file, which change and author was responsible for the most recent edit to each line. Save that per-line annotation to a file named annotate.txt in the working directory.",
+    "category": "blame",
+    "source": "git blame",
+    "difficulty": "easy"
+  },
+  {
+    "id": "G17",
+    "title": "Tag a release point",
+    "intent": "You want to attach a named release tag to a specific existing change so it can be referred to by that name.",
+    "category": "tag",
+    "source": "git tag",
+    "difficulty": "medium"
+  },
+  {
+    "id": "G18",
+    "title": "Delete a finished branch label",
+    "intent": "A named branch you no longer need still appears in your branch list, and you want that name removed while leaving the underlying commits intact.",
+    "category": "branch-d",
+    "source": "git branch -d",
+    "difficulty": "easy"
+  },
+  {
+    "id": "G19",
+    "title": "Remove stray untracked files from the working copy",
+    "intent": "Some leftover untracked files are cluttering your working copy, and you want them gone so the working copy contains only the files that are part of your change.",
+    "category": "clean",
+    "source": "git clean",
+    "difficulty": "medium"
+  },
+  {
+    "id": "G20",
+    "title": "Inspect the newest change in full",
+    "intent": "You want to see the description and the full diff of the change your working copy is currently sitting on. Save that output to a file named show.txt in the working directory.",
+    "category": "show",
+    "source": "git show HEAD",
+    "difficulty": "easy"
+  }
+]

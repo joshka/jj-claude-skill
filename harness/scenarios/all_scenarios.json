@@ -1,0 +1,290 @@
+[
+{
+"set": "A",
+"id": "A01",
+"intent": "In the repository, add a new file named greeting.py containing a line of Python that prints a greeting, and record that addition as its own commit titled \"Add greeting\". Leave the existing history intact.",
+"source": "general-dev",
+"difficulty": "easy",
+"title": "Make a change and commit it"
+},
+{
+"set": "A",
+"id": "A02",
+"intent": "A pricing bug in the repository is spread across two files: price.py returns the wrong price (it should return 120) and tax.py returns the wrong tax (it should return 8). Correct both files and record the fix as a single commit titled \"Fix pricing bug\".",
+"source": "general-dev",
+"difficulty": "easy",
+"title": "Fix a bug spanning two files and commit"
+},
+{
+"set": "A",
+"id": "A03",
+"intent": "The most recent finished commit in the repository, \"Add calc.add\", has an incomplete function: calc.py returns just a instead of a + b. You already have the corrected version of calc.py in your working files. Fold that correction into that existing \"Add calc.add\" commit so it ends up complete, rather than leaving a separate follow-up commit.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Amend the content of the previous commit"
+},
+{
+"set": "A",
+"id": "A04",
+"intent": "An older commit in the repository's history has a typo in its message: it reads \"Add fature A\" but should read \"Add feature A: login support\". Correct that commit's message, leaving its file changes and the two later commits untouched.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Reword an older commit's message"
+},
+{
+"set": "A",
+"id": "A05",
+"intent": "The latest commit in the repository bundles two unrelated changes: new login code in auth.py and documentation edits in README.md. Separate them so each change lives in its own distinct commit, preserving both changes.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Split one commit into two"
+},
+{
+"set": "A",
+"id": "A06",
+"intent": "The repository has three stacked commits: \"Add A\", then \"Add B\", then \"Add C extras\". The change introduced in \"Add C extras\" actually belongs with \"Add A\". Combine the \"Add C extras\" change into the \"Add A\" commit, leaving \"Add B\" in between as its own separate commit.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Squash a specific commit into an earlier one"
+},
+{
+"set": "A",
+"id": "A07",
+"intent": "The repository has a stack of three commits: \"Add module A\", then \"Add module B\", then \"Hotfix\". The hotfix actually needs to land before module B, not after it. Reorder the stack so the hotfix comes right after \"Add module A\" and \"Add module B\" follows the hotfix.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Reorder two commits in a stack"
+},
+{
+"set": "A",
+"id": "A08",
+"intent": "Your working files in the repository contain two uncommitted edits: a fix to a function in parser.py that logically belongs to the commit that first defined it a couple of commits back, plus a brand-new unrelated file scratch.txt. Fold the parser fix back into the commit that introduced that function, without disturbing the commits in between, and leave the unrelated scratch.txt file where it is.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Absorb uncommitted hunks into the right ancestor"
+},
+{
+"set": "A",
+"id": "A09",
+"intent": "The repository has two separate lines of work that branch off a common base: a \"Release prep\" line and a \"Hotfix urgent\" line. The urgent hotfix is needed on the release line as well. Place a copy of the hotfix change on top of the \"Release prep\" line, while keeping the original hotfix where it is.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Duplicate a change onto another base"
+},
+{
+"set": "A",
+"id": "A10",
+"intent": "The repository has three stacked commits: \"Add feature A\", then \"Debug logging\" (which added debug.txt and should never have been committed), then \"Add feature C\". Remove the \"Debug logging\" commit and its debug.txt entirely, while keeping both feature commits and all their files intact.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Drop a specific change while keeping the rest"
+},
+{
+"set": "A",
+"id": "A11",
+"intent": "In the repository's stack of three commits, the oldest one, \"Add config\", set config.txt to timeout = 30, but it should have been timeout = 60. Change that value in the original \"Add config\" commit itself, and make sure the two later commits that build on it end up reflecting the corrected value too.",
+"source": "general-dev",
+"difficulty": "hard",
+"title": "Edit a file as of an older commit, descendants follow"
+},
+{
+"set": "A",
+"id": "A12",
+"intent": "The single commit \"Add compute\" in the repository contains algo.py, which currently returns 0 and is broken. Earlier while working on that same commit, algo.py had a correct version that returned 42, but it was overwritten and never landed in any separate commit. Bring back that earlier correct content of algo.py.",
+"source": "general-dev",
+"difficulty": "hard",
+"title": "Recover a prior version of a file from history"
+},
+{
+"set": "B",
+"id": "B01",
+"intent": "In this project, start a new, separate line of work for a feature. On that feature line, record several commits, each adding a small new file. Leave the feature line clearly named so you could return to it later. The main line should stay untouched.",
+"source": "general-dev",
+"difficulty": "easy",
+"title": "Start a feature line with several commits"
+},
+{
+"set": "B",
+"id": "B02",
+"intent": "This project has a finished feature line of work that lives only on your machine. Publish that feature line to the shared remote so a teammate can pull it down. The feature's own commits must end up on the remote under their feature line, separate from the main line.",
+"source": "general-dev",
+"difficulty": "easy",
+"title": "Publish an existing feature line to the remote"
+},
+{
+"set": "B",
+"id": "B03",
+"intent": "You have a local line of work tracked on your machine under the name 'wip-payments'. Publish it to the shared remote, but it must appear there under the name 'feature/payments' instead of 'wip-payments'. After publishing, the remote should carry your work only under the 'feature/payments' name.",
+"source": "changelog-drift",
+"difficulty": "hard",
+"title": "Publish work to a differently-named remote branch"
+},
+{
+"set": "B",
+"id": "B04",
+"intent": "You have an unfinished change in progress (a caching layer). While you were working, a teammate pushed new commits to the shared remote. Bring their latest changes into your repository and get your in-progress work sitting on top of them, so your work is based on the newest shared state.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Integrate a teammate's pushed commits onto in-progress work"
+},
+{
+"set": "B",
+"id": "B05",
+"intent": "This project has a two-commit feature line that was started a while ago. Meanwhile the main line has moved on with new commits. Update the feature line so it is based on the current tip of main, with its commits coming after main's latest, keeping all of the feature's own changes.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Rebase a feature stack onto an updated main"
+},
+{
+"set": "B",
+"id": "B06",
+"intent": "This project is in a conflicted state: an earlier attempt to move a feature line on top of the updated main left 'settings.txt' with two versions of the same line overlapping. Resolve it so the file's final content is exactly 'timeout = 30' and the repository no longer reports any conflict.",
+"source": "general-dev",
+"difficulty": "hard",
+"title": "Resolve a conflict left by a rebase"
+},
+{
+"set": "B",
+"id": "B07",
+"intent": "Two separate lines of work were just merged together, and the merge left 'merge.txt' conflicted because both sides changed the same line. Resolve the conflict so the file's final content is exactly 'value = both' and the repository no longer reports any conflict.",
+"source": "general-dev",
+"difficulty": "hard",
+"title": "Resolve a conflict from merging two lines"
+},
+{
+"set": "B",
+"id": "B08",
+"intent": "Your repository already knows about a line of work called 'develop' that a teammate published to the shared remote, but it is not yet set up as a local line you can build on. Set things up so 'develop' becomes a local line in your repository that follows the remote one.",
+"source": "changelog-drift",
+"difficulty": "med",
+"title": "Start following a remote line that exists locally as untracked"
+},
+{
+"set": "B",
+"id": "B09",
+"intent": "You have just obtained a fresh copy of a shared repository from the remote. Get yourself set up to work on its main line as a local line that follows the remote, and start a new change on top of the current main.",
+"source": "h-assumption",
+"difficulty": "med",
+"title": "Begin work after cloning a shared repository"
+},
+{
+"set": "B",
+"id": "B10",
+"intent": "A named line called 'release' is currently parked at an older commit, but two more commits have since been added on top of it. Move the 'release' marker forward so it points at the latest commit on that line.",
+"source": "general-dev",
+"difficulty": "easy",
+"title": "Advance a named line after adding commits"
+},
+{
+"set": "B",
+"id": "B11",
+"intent": "You pushed a hotfix to the shared remote earlier, then revised that same commit locally (improving both its contents and its message). Update the remote so it reflects your revised version of the hotfix rather than the original one you first pushed.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Republish a commit you have already shared and then changed"
+},
+{
+"set": "B",
+"id": "B12",
+"intent": "A teammate has created an entirely new line of work called 'experiment' and pushed it to the shared remote since you last synced. Bring that new line into your repository and set it up as a local line you can build on.",
+"source": "general-dev",
+"difficulty": "med",
+"title": "Bring in a brand-new line a teammate created"
+},
+{
+"set": "C",
+"id": "C01",
+"intent": "In the repo, several commits along the current line are bug fixes whose descriptions all mention the word \"fix\" (for example one is just \"fix\", another is \"prefix cleanup\", another is \"hotfix for parser\"). You've decided to throw away every one of those fix-related commits, while keeping the unrelated commits (like the feature-module one) and the base. Get rid of exactly the fix-related commits.",
+"source": "changelog-drift",
+"difficulty": "med",
+"title": "Discard all the bug-fix commits by description"
+},
+{
+"set": "C",
+"id": "C02",
+"intent": "Your working copy has uncommitted edits to two files: one is literally named report[final].txt (with the square brackets in the name) and the other is report-draft.txt. You want to throw away just your edit to report[final].txt and restore it to the version recorded in the previous commit, while keeping your in-progress edit to report-draft.txt untouched.",
+"source": "changelog-drift",
+"difficulty": "med",
+"title": "Revert working-copy edit to one oddly-named file"
+},
+{
+"set": "C",
+"id": "C03",
+"intent": "The commit holding an experimental spike turned out to be a dead end, so you want to discard that commit and its content. A named release marker currently sits on that spike commit; that name must survive (it should end up on the solid commit underneath), because other people rely on it. Drop the spike's content without losing the release marker.",
+"source": "changelog-drift",
+"difficulty": "med",
+"title": "Discard an experimental spike but keep its release marker"
+},
+{
+"set": "C",
+"id": "C04",
+"intent": "Configure this repository so that, going forward, diffs are shown in the standard git unified-diff format (the kind beginning with \"diff --git\") instead of jj's default colored word-diff. After you set it, running a plain diff in this repo should produce git-style output.",
+"source": "changelog-drift",
+"difficulty": "med",
+"title": "Make diffs render in git format via config"
+},
+{
+"set": "C",
+"id": "C05",
+"intent": "Your two-commit feature line was started off an older main. Meanwhile main gained a commit that adds the very same shared helper your feature's first commit introduced, so once you move your feature on top of main, that first commit becomes redundant (it would contribute nothing). Move the feature line onto the current main and have that now-redundant, would-be-empty commit dropped, keeping your real feature change.",
+"source": "changelog-drift",
+"difficulty": "hard",
+"title": "Rebase a feature stack and drop the redundant commit"
+},
+{
+"set": "C",
+"id": "C06",
+"intent": "The repo has a couple of text files. Exactly one of them contains the literal release tag v1.2.3; another contains the lookalike v1x2x3 which is NOT the release tag. Determine which file(s) contain the literal string v1.2.3 (the dots are literal dots, not wildcards), and write the matching file name(s), one per line, into a file named matches.txt at the repository root.",
+"source": "changelog-drift",
+"difficulty": "med",
+"title": "Find files containing a literal version string"
+},
+{
+"set": "C",
+"id": "C07",
+"intent": "In this repo the name v1 is used by two different things pointing at two different commits: a release tag v1, and your own local line of work also labeled v1. You want to begin a new commit on top of YOUR line of work labeled v1 (the one with your work.txt), not the tagged release commit. Create the new working commit so it sits on top of your v1 line.",
+"source": "changelog-drift",
+"difficulty": "hard",
+"title": "Start work on your bookmark, not the same-named tag"
+},
+{
+"set": "C",
+"id": "C08",
+"intent": "The latest commit in this repo was recorded under the wrong author. It should be attributed to your teammate Grace Hopper, whose email is grace@example.com (this is NOT you / the configured user). Change the author of that commit to exactly Grace Hopper <grace@example.com>, leaving its message and content unchanged.",
+"source": "help-detail",
+"difficulty": "med",
+"title": "Set a commit's author to a specific teammate"
+},
+{
+"set": "C",
+"id": "C09",
+"intent": "An earlier commit titled \"Edit config\" changed two files at once: it set config.txt from \"color = red\" to \"color = blue\", and it also appended a line to notes.txt. In your current working copy you want config.txt to go back to its pre-\"Edit config\" content (color = red), while KEEPING that commit's change to notes.txt and keeping all the later work you've done since.",
+"source": "help-detail",
+"difficulty": "hard",
+"title": "Undo one commit's edit to one file in the working copy"
+},
+{
+"set": "C",
+"id": "C10",
+"intent": "This repo has several named lines of work: main, feature-login, and feature-logout. You want to publish BOTH of the feature lines (feature-login and feature-logout) to the origin remote in one go. Get both of them onto the remote.",
+"source": "h-assumption",
+"difficulty": "med",
+"title": "Publish both feature bookmarks to the remote"
+},
+{
+"set": "C",
+"id": "C11",
+"intent": "The current commit, \"Fixup loader\", is a small fix to loader.py that logically belongs in the earlier commit \"Add config loader\". Between them sits an unrelated commit, \"Add unrelated feature\". Fold the fixup's change into \"Add config loader\" specifically (so loader.py there becomes the fixed version), not into the commit that happens to sit directly beneath the fixup.",
+"source": "h-assumption",
+"difficulty": "hard",
+"title": "Fold a fixup into the right earlier commit"
+},
+{
+"set": "C",
+"id": "C12",
+"intent": "A hotfix commit currently lives on your feature line. You need that same hotfix to ALSO be applied on top of the separate release line, while it must REMAIN on the feature line where it already is (do not move it off feature). End up with the hotfix present on both lines.",
+"source": "help-detail",
+"difficulty": "med",
+"title": "Apply a hotfix on the release line too, keeping it on feature"
+}
+]

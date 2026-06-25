@@ -1,0 +1,130 @@
+[
+  {
+    "id": "O01",
+    "title": "Undo an accidental squash",
+    "intent": "In this repo, the action you just performed accidentally folded two separate commits (one introducing a parser, one introducing its tests) into a single combined commit. You want to take back just that last action so the two commits stand apart again exactly as they were a moment ago.",
+    "category": "recovery",
+    "source": "changelog-drift",
+    "difficulty": "easy"
+  },
+  {
+    "id": "O02",
+    "title": "Roll back to before a squash, ignoring a later edit",
+    "intent": "A while ago you accidentally folded a separate \"widget\" commit into the \"core\" commit, and then afterwards you also tidied up a commit message. You now want the repository returned to exactly the state it was in just before the accidental fold, so the core change and the widget change are two distinct commits again. The later message tweak does not need to be preserved.",
+    "category": "recovery",
+    "source": "changelog-drift",
+    "difficulty": "med"
+  },
+  {
+    "id": "O03",
+    "title": "Bring back a discarded commit, keeping newer work",
+    "intent": "Earlier you discarded a commit holding critical research notes, and only afterwards did you do some more, unrelated work that you want to keep. Bring the research-notes commit (and its file contents) back into the repository without losing that newer, unrelated commit.",
+    "category": "recovery",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "O04",
+    "title": "Walk back two accidental actions in a row",
+    "intent": "The last two things you did to this repository were both mistakes: first you discarded a scratch commit, then you folded one module's commit into another. Undo both of those actions so the scratch commit exists again and the two modules are separate commits, restoring the state from before either mistake.",
+    "category": "recovery",
+    "source": "changelog-drift",
+    "difficulty": "med"
+  },
+  {
+    "id": "O05",
+    "title": "Reinstate a change you just took back",
+    "intent": "You added a useful feature, but then immediately undid that addition by mistake, so the feature is gone again. You actually wanted to keep it. Reinstate the change you just took back, so the feature and its file return.",
+    "category": "recovery",
+    "source": "changelog-drift",
+    "difficulty": "med"
+  },
+  {
+    "id": "O06",
+    "title": "Read a secret from a past repository state",
+    "intent": "A commit named \"Secret plan\" once existed in this repository and held a single line of text in a file, but it was later discarded and more work happened on top. Without altering the repository's current state in any way, recover that one secret line as it was before the discard and write it into a file named answer.txt at the top of the repository.",
+    "category": "operations",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "O07",
+    "title": "Identify which file an action introduced",
+    "intent": "This repository's history was built up one change at a time. Exactly one of those past actions introduced a configuration file. Determine the name of the file that that particular action added, and write just that filename into a file named answer.txt at the top of the repository, without changing anything else.",
+    "category": "operations",
+    "source": "changelog-drift",
+    "difficulty": "med"
+  },
+  {
+    "id": "O08",
+    "title": "Take back a bad message edit",
+    "intent": "The last thing you did was rewrite a commit's message and you introduced a typo in it. Take back just that last edit so the commit's previous, correct message is restored, while every earlier commit stays exactly as it is.",
+    "category": "recovery",
+    "source": "changelog-drift",
+    "difficulty": "easy"
+  },
+  {
+    "id": "O09",
+    "title": "Recover work dropped by a bad rollback",
+    "intent": "You rolled the whole repository back too far and in doing so dropped a commit that recorded your quarterly numbers. Get that quarterly-numbers commit and its file contents back into the repository.",
+    "category": "recovery",
+    "source": "changelog-drift",
+    "difficulty": "med"
+  },
+  {
+    "id": "O10",
+    "title": "Reverse a squash that merged auth and its tests",
+    "intent": "The previous action mistakenly merged the commit adding authentication and the commit adding its tests into one. Reverse that last action so the authentication change and the test change are once again two separate commits.",
+    "category": "recovery",
+    "source": "changelog-drift",
+    "difficulty": "easy"
+  },
+  {
+    "id": "O11",
+    "title": "Attach a second working copy",
+    "intent": "You want to keep your current checkout untouched while also having a separate place on disk, backed by this same project, where you can check out a different commit at the same time. Attach an additional, independent working copy of this project in a separate directory, leaving your existing work as it is.",
+    "category": "workspaces",
+    "source": "changelog-drift",
+    "difficulty": "easy"
+  },
+  {
+    "id": "O12",
+    "title": "Detach a no-longer-needed extra checkout",
+    "intent": "This project currently has two working copies attached to it: the main one and an extra secondary one you no longer need. Make the project stop tracking that secondary working copy, while leaving the main one completely intact.",
+    "category": "workspaces",
+    "source": "changelog-drift",
+    "difficulty": "med"
+  },
+  {
+    "id": "O13",
+    "title": "Rename the current checkout",
+    "intent": "The working copy you are currently in carries a default name. Rename it to \"primary\" so it is identified by that name from now on.",
+    "category": "workspaces",
+    "source": "changelog-drift",
+    "difficulty": "easy"
+  },
+  {
+    "id": "O14",
+    "title": "Refresh a checkout left behind by another",
+    "intent": "You are working in one of this project's two checkouts, but the other checkout moved this one's assigned commit out from under you, so your checkout is now out of sync and ordinary commands refuse to run here. Bring this checkout back into sync so it reflects where its commit now lives and commands work again.",
+    "category": "workspaces",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "O15",
+    "title": "Report this checkout's root directory",
+    "intent": "You are inside one of this project's checkouts, which lives in its own directory separate from the project's main checkout. Determine the absolute path of the root directory of the checkout you are currently in, and write that path into a file named answer.txt at the top of this checkout.",
+    "category": "workspaces",
+    "source": "changelog-drift",
+    "difficulty": "med"
+  },
+  {
+    "id": "O16",
+    "title": "Restore a discarded design doc amid later commits",
+    "intent": "A commit named \"Design doc\", containing a planning file, was discarded earlier, and since then two more follow-up commits were added that you need to keep. Restore the design-doc commit and its file while preserving both follow-up commits.",
+    "category": "recovery",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  }
+]

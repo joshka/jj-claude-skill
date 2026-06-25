@@ -1,0 +1,98 @@
+[
+  {
+    "id": "B01",
+    "title": "Start a feature line with several commits",
+    "intent": "In this project, start a new, separate line of work for a feature. On that feature line, record several commits, each adding a small new file. Leave the feature line clearly named so you could return to it later. The main line should stay untouched.",
+    "category": "branching",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "B02",
+    "title": "Publish an existing feature line to the remote",
+    "intent": "This project has a finished feature line of work that lives only on your machine. Publish that feature line to the shared remote so a teammate can pull it down. The feature's own commits must end up on the remote under their feature line, separate from the main line.",
+    "category": "remotes",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "B03",
+    "title": "Publish work to a differently-named remote branch",
+    "intent": "You have a local line of work tracked on your machine under the name 'wip-payments'. Publish it to the shared remote, but it must appear there under the name 'feature/payments' instead of 'wip-payments'. After publishing, the remote should carry your work only under the 'feature/payments' name.",
+    "category": "remotes",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "B04",
+    "title": "Integrate a teammate's pushed commits onto in-progress work",
+    "intent": "You have an unfinished change in progress (a caching layer). While you were working, a teammate pushed new commits to the shared remote. Bring their latest changes into your repository and get your in-progress work sitting on top of them, so your work is based on the newest shared state.",
+    "category": "collaboration",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "B05",
+    "title": "Rebase a feature stack onto an updated main",
+    "intent": "This project has a two-commit feature line that was started a while ago. Meanwhile the main line has moved on with new commits. Update the feature line so it is based on the current tip of main, with its commits coming after main's latest, keeping all of the feature's own changes.",
+    "category": "branching",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "B06",
+    "title": "Resolve a conflict left by a rebase",
+    "intent": "This project is in a conflicted state: an earlier attempt to move a feature line on top of the updated main left 'settings.txt' with two versions of the same line overlapping. Resolve it so the file's final content is exactly 'timeout = 30' and the repository no longer reports any conflict.",
+    "category": "conflicts",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "B07",
+    "title": "Resolve a conflict from merging two lines",
+    "intent": "Two separate lines of work were just merged together, and the merge left 'merge.txt' conflicted because both sides changed the same line. Resolve the conflict so the file's final content is exactly 'value = both' and the repository no longer reports any conflict.",
+    "category": "conflicts",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "B08",
+    "title": "Start following a remote line that exists locally as untracked",
+    "intent": "Your repository already knows about a line of work called 'develop' that a teammate published to the shared remote, but it is not yet set up as a local line you can build on. Set things up so 'develop' becomes a local line in your repository that follows the remote one.",
+    "category": "remotes",
+    "source": "changelog-drift",
+    "difficulty": "med"
+  },
+  {
+    "id": "B09",
+    "title": "Begin work after cloning a shared repository",
+    "intent": "You have just obtained a fresh copy of a shared repository from the remote. Get yourself set up to work on its main line as a local line that follows the remote, and start a new change on top of the current main.",
+    "category": "remotes",
+    "source": "h-assumption",
+    "difficulty": "med"
+  },
+  {
+    "id": "B10",
+    "title": "Advance a named line after adding commits",
+    "intent": "A named line called 'release' is currently parked at an older commit, but two more commits have since been added on top of it. Move the 'release' marker forward so it points at the latest commit on that line.",
+    "category": "branching",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "B11",
+    "title": "Republish a commit you have already shared and then changed",
+    "intent": "You pushed a hotfix to the shared remote earlier, then revised that same commit locally (improving both its contents and its message). Update the remote so it reflects your revised version of the hotfix rather than the original one you first pushed.",
+    "category": "remotes",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "B12",
+    "title": "Bring in a brand-new line a teammate created",
+    "intent": "A teammate has created an entirely new line of work called 'experiment' and pushed it to the shared remote since you last synced. Bring that new line into your repository and set it up as a local line you can build on.",
+    "category": "collaboration",
+    "source": "general-dev",
+    "difficulty": "med"
+  }
+]

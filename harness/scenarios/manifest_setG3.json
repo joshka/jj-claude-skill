@@ -1,0 +1,146 @@
+[
+  {
+    "id": "R01",
+    "title": "Move a single commit onto a new parent",
+    "intent": "This project has a small standalone commit that was started off the wrong base. Move just that one commit so its parent becomes the latest commit on the main line, without disturbing any other commit in the history.",
+    "category": "rebase",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "R02",
+    "title": "Relocate a commit and everything built on top of it",
+    "intent": "A chain of three commits was built on an outdated starting point. Relocate that whole chain so it begins from the current tip of the main line, bringing every commit in the chain along and preserving their order and contents.",
+    "category": "rebase",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "R03",
+    "title": "Move a whole side branch relative to the main line",
+    "intent": "A feature line diverged from the main line several commits back, and the main line has since advanced. Reposition the entire feature line so it sits on top of the newest main-line commit, keeping all of the feature's own commits and dropping nothing from main.",
+    "category": "rebase",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "R04",
+    "title": "Insert an existing commit between two others",
+    "intent": "In a straight chain of commits, one commit that currently sits at the very top actually belongs earlier. Reorder history so that commit ends up directly after the first commit, and the commits that used to follow the first commit now come after the moved one.",
+    "category": "rebase",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "R05",
+    "title": "Place a commit immediately before a specific commit",
+    "intent": "A late commit in a linear chain logically belongs just ahead of an earlier commit. Rearrange the history so the late commit becomes the direct parent of that earlier commit, while everything else keeps following along in the same relative order.",
+    "category": "rebase",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "R06",
+    "title": "Rebase a commit so it has two parents",
+    "intent": "There are two independent lines of work and a separate commit that should depend on both of them at once. Reposition that separate commit so that it sits directly on top of both lines together, becoming a join point of the two.",
+    "category": "rebase",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "R07",
+    "title": "Drop a commit that becomes redundant after moving",
+    "intent": "A commit duplicates a change that already exists on the main line. Move that commit onto the current tip of main; because its change is already present there it will carry nothing new, and in that case it should be dropped automatically rather than left behind as an empty commit.",
+    "category": "rebase",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "R08",
+    "title": "Reconcile two copies of the same change",
+    "intent": "After some concurrent edits, this repository now shows the same logical change twice as two separate visible commits that are flagged as being two versions of one change. Keep the version whose message reads 'Add caching layer (final)' and get rid of the other so the change is represented by exactly one commit again.",
+    "category": "divergence",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "R09",
+    "title": "Collapse a duplicated change into one",
+    "intent": "This repository has ended up with one logical change appearing as two competing visible commits, both marked as alternate versions of the same change. Consolidate them back into a single commit that carries the combined file contents of both, leaving no duplicate version behind.",
+    "category": "divergence",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "R10",
+    "title": "Create a merge of two lines of work",
+    "intent": "Two separate lines of work, each adding its own files, are finished and need to come together. Create a single new commit that joins both lines so that all the files from each line are present together at that new commit.",
+    "category": "new-merge",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "R11",
+    "title": "Start fresh work on top of a specific older commit",
+    "intent": "You need to begin a new piece of work, but it must be based on a particular earlier commit named in the history (the one whose message is 'Stable release base'), not on whatever was most recently checked out. Begin the new work directly on top of that earlier commit.",
+    "category": "new",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "R12",
+    "title": "Insert a new empty commit into the middle of a chain",
+    "intent": "In an existing straight chain of commits you need room for a placeholder. Add a brand-new empty commit positioned directly after the commit whose message is 'Set up database schema', so that the commit which used to follow it now follows the new placeholder instead. Do not move your current editing position off where it already is.",
+    "category": "new",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "R13",
+    "title": "Resume editing an earlier commit in the stack",
+    "intent": "You realize an earlier commit in your stack (the one whose message is 'Add user model') needs more work. Switch your working position so that you are directly editing that earlier commit, with its contents loaded, rather than sitting at the tip of the stack.",
+    "category": "navigation",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "R14",
+    "title": "Step back one commit to keep editing there",
+    "intent": "You are currently editing the topmost commit of a linear stack, but you actually need to be working on its immediate parent instead. Move your editing position back by exactly one commit so you are now directly editing that parent commit.",
+    "category": "navigation",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "R15",
+    "title": "Jump forward several commits in the stack",
+    "intent": "You are editing a commit near the bottom of a linear stack and want to move your editing position forward by three commits along that same line so you can work there directly. Advance your position exactly three commits up the chain.",
+    "category": "navigation",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "R16",
+    "title": "Navigate to the conflicted commit to fix it",
+    "intent": "Somewhere above your current position in a linear stack there is a single commit left in a conflicted state. Without manually hunting through the log, move your editing position to that conflicted commit so you can begin resolving it.",
+    "category": "navigation",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "R17",
+    "title": "Insert a new commit before a specific commit",
+    "intent": "You want to add a new piece of work that the commit whose message is 'Render dashboard' should build upon. Create a brand-new commit positioned so that it becomes the direct parent of 'Render dashboard', and move your editing position onto that new commit.",
+    "category": "new",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "R18",
+    "title": "Spread a commit's children back onto its parent after moving it",
+    "intent": "A commit in the middle of a chain needs to be lifted out and reattached elsewhere, but the commits that currently follow it must not be dragged along. Move only that one middle commit onto the tip of a separate line of work, and let the commits that followed it close ranks onto its former parent so they stay on the original line.",
+    "category": "rebase",
+    "source": "general-dev",
+    "difficulty": "hard"
+  }
+]

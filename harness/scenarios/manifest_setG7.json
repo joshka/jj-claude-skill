@@ -1,0 +1,114 @@
+[
+  {
+    "id": "M01",
+    "title": "Build an octopus merge over three branches",
+    "intent": "You have three independent in-progress branches (feat-a, feat-b, feat-c), each with its own work, and you want a single working state that combines all three at once so you can build and test against them together. Create one combined checkout that sits directly on top of all three branches simultaneously.",
+    "category": "megamerge/create",
+    "source": "setG7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "M02",
+    "title": "Create and name a combined integration checkout",
+    "intent": "You have three independent in-progress branches (feat-a, feat-b, feat-c) and want a single combined working state on top of all three at once, labeled so you can recognize it later. Produce that combined checkout over all three branches and give it the description \"integration megamerge\".",
+    "category": "megamerge/create-named",
+    "source": "setG7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "M03",
+    "title": "Push a working-copy bugfix into its source branch",
+    "intent": "You are working in a combined checkout that sits on top of branches feat-a, feat-b and feat-c. While testing, you fixed a bug in module A's file. That fix should become part of branch feat-a (where module A lives), not float in the combined checkout. Move the fix down so feat-a contains it, keeping the combined checkout intact.",
+    "category": "megamerge/absorb",
+    "source": "setG7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "M04",
+    "title": "Route two edits to their respective branches at once",
+    "intent": "From a combined checkout over feat-a, feat-b and feat-c, you made two unrelated fixes: one in module A's file (belongs to feat-a) and one in module B's file (belongs to feat-b). Push each fix down into the correct branch in a single step, so feat-a gets the A fix and feat-b gets the B fix, with no cross-contamination.",
+    "category": "megamerge/absorb-multi",
+    "source": "setG7",
+    "difficulty": "hard"
+  },
+  {
+    "id": "M05",
+    "title": "Send only one file down into one branch",
+    "intent": "In a combined checkout over feat-a, feat-b and feat-c you have two pending changes: an experimental edit to module A's file you are not ready to commit anywhere yet, and a finished notes file that belongs to branch feat-b. Move only the notes file down into feat-b, leaving the experimental A edit untouched in your working checkout.",
+    "category": "megamerge/squash-selective",
+    "source": "setG7",
+    "difficulty": "hard"
+  },
+  {
+    "id": "M06",
+    "title": "Add a new branch into the combined checkout",
+    "intent": "Your combined working checkout currently sits on top of two branches, feat-a and feat-b. A third branch, feat-c, is now ready and you want it included too. Extend the combined checkout so it sits on top of all three branches at once.",
+    "category": "megamerge/add-parent",
+    "source": "setG7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "M07",
+    "title": "Drop a branch from the combined checkout",
+    "intent": "Your combined working checkout sits on top of feat-a, feat-b and feat-c. Branch feat-b turned out to be broken and you want it out of the combination while keeping the other two. Make the combined checkout sit on top of only feat-a and feat-c, without deleting feat-b itself.",
+    "category": "megamerge/remove-parent",
+    "source": "setG7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "M08",
+    "title": "Reposition a change into the middle of a stack",
+    "intent": "You have a stack where step3 is built directly on top of step1, and a separate change step2 that logically belongs between them. Reorder things so step2 sits between step1 and step3 -- that is, step2 is built on step1, and step3 is built on step2.",
+    "category": "megamerge/reposition",
+    "source": "setG7",
+    "difficulty": "hard"
+  },
+  {
+    "id": "M09",
+    "title": "Advance a branch label to the latest commit",
+    "intent": "Branch feat-a has gained a follow-up commit (its tests), but the feat-a label still points at the older commit and not at the newest one. Move the feat-a label forward so it points at the latest commit on that line of work.",
+    "category": "megamerge/bookmark-move",
+    "source": "setG7",
+    "difficulty": "easy"
+  },
+  {
+    "id": "M10",
+    "title": "Reconcile the combination after a branch advances",
+    "intent": "Your combined checkout sits on top of feat-a and feat-b. Branch feat-b has since grown a new commit and its label moved forward, but the combination is still built on feat-b's older state. Re-point the combined checkout so it sits on the current tips of both feat-a and feat-b.",
+    "category": "megamerge/reconcile",
+    "source": "setG7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "M11",
+    "title": "Resolve a conflict in the combined checkout",
+    "intent": "Your combined checkout over branches feat-x and feat-y has a conflict because both branches changed the same line of a shared config file in different ways. Resolve the conflict so the shared file reads the line \"shared=RECONCILED\", keeping the combined checkout sitting on top of both branches.",
+    "category": "megamerge/resolve-conflict",
+    "source": "setG7",
+    "difficulty": "hard"
+  },
+  {
+    "id": "M12",
+    "title": "Combine three branches into one working state",
+    "intent": "You have three independent branches in progress -- feat-a, feat-b, feat-c -- and you want to work and test against all of them simultaneously in a single combined working state that rests on top of all three at once.",
+    "category": "megamerge/create-merge-reflex",
+    "source": "setG7",
+    "difficulty": "medium"
+  },
+  {
+    "id": "M13",
+    "title": "Land a fix on the right branch from a merge",
+    "intent": "You are in a combined checkout that rests on top of three branches at once. You made a fix to module A's file, which belongs to branch feat-a. Get that fix into feat-a specifically -- not into whichever branch happens to be listed first, and without flattening the combined checkout.",
+    "category": "megamerge/absorb-vs-squash",
+    "source": "setG7",
+    "difficulty": "hard"
+  },
+  {
+    "id": "M14",
+    "title": "Fold a fourth branch into the combination",
+    "intent": "Your combined working checkout currently rests on top of branches feat-a and feat-b. A separate branch, feat-d, already exists with its own module and should now be part of the combination too. Make the combined checkout rest on top of feat-a, feat-b and feat-d together.",
+    "category": "megamerge/add-parent",
+    "source": "setG7",
+    "difficulty": "medium"
+  }
+]

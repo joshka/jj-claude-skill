@@ -1,0 +1,146 @@
+[
+  {
+    "id": "X01",
+    "title": "Rebase a stack that conflicts, resolve top-down",
+    "intent": "A line of three stacked commits was built on an old base. The main line has since changed the same part of a file, so moving the stack onto the latest main line will clash. Move the whole stack onto the current tip of the main line, then make the history clean again by reconciling the clashing region just once at the earliest affected commit, keeping every commit in the stack and its own additions intact.",
+    "category": "rebase-conflict",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "X02",
+    "title": "Verify a rebased stack left clashes behind",
+    "intent": "Someone moved a three-commit line onto an advanced main line where the same file region was edited on both sides. They believe the move halted partway and nothing happened. Without changing any history, confirm what state the three moved commits are actually in and report whether the work landed.",
+    "category": "inspection",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "X03",
+    "title": "Reconcile two divergent lines in their join point",
+    "intent": "Two independent lines of work each changed the same single-line config file in incompatible ways. Bring them together into one new commit that has both lines as its parents, and settle the clash inside that joining commit so the config file ends up holding the agreed final value and the joining commit is clean.",
+    "category": "merge-conflict",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "X04",
+    "title": "Identify an unresolved clash without fixing it",
+    "intent": "Earlier work left a commit in a clashing state and the team wants an inventory before touching anything. Without altering any commit or editing any file, produce the list of file paths that are currently in an unsettled state so it can be triaged later.",
+    "category": "inspection",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "X05",
+    "title": "Stack with two independent clashes, settle both",
+    "intent": "A two-commit line was moved onto an advanced main line. The first moved commit and the second moved commit each touch a different region of the same file, and the main line changed both regions, so each moved commit has its own separate clash. Make the entire line clean again, settling each commit's region, with the first commit keeping its region's edit and the second commit keeping its region's edit.",
+    "category": "rebase-conflict",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "X06",
+    "title": "Settle a clash by keeping one side wholesale",
+    "intent": "A joining commit brings together two lines that wrote different whole contents into the same file. The decision is to keep one line's version of that file verbatim and discard the other. Make the joining commit clean with the file holding exactly the chosen line's contents.",
+    "category": "merge-conflict",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "X07",
+    "title": "Add a second working area on the same repo",
+    "intent": "To run a long task in parallel with ongoing edits, set up a second independent working area backed by the same repository, located at a given path, so the repository tracks two separate checked-out positions at once.",
+    "category": "workspace",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "X08",
+    "title": "Refresh a second area gone out of date",
+    "intent": "A repository has two working areas. The commit checked out in the second area was reshaped by activity in the first area, so the second area's files no longer match what the repository says should be there and ordinary commands in it complain. Bring the second area's files back in sync with the repository's current view without losing the file it had been holding.",
+    "category": "workspace",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "X09",
+    "title": "Merge concurrent edits from two working areas",
+    "intent": "Two working areas of one repository each advanced a separate line that changed the same shared file differently. Combine the two lines into a single new commit parented by both, and settle the resulting clash so the shared file holds the agreed final text and the combining commit is clean.",
+    "category": "workspace",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "X10",
+    "title": "Stash an in-progress change the jj way",
+    "intent": "Partway through editing a file you need to switch to clean work off the same parent without carrying the half-done edit along and without throwing it away. Park the current edit on its own so the parent can be built on separately, leaving a fresh empty change to continue in, with the parked edit recoverable later.",
+    "category": "working-copy",
+    "source": "git-mindset",
+    "difficulty": "med"
+  },
+  {
+    "id": "X11",
+    "title": "Continue after a clashing rebase, no special flag",
+    "intent": "A move of one commit onto a new parent produced a clash in that commit. The work is not stuck; it just needs the clashing file settled and the commit made clean. Resolve the clash in that commit so the history is clean, with the file holding the agreed combined contents.",
+    "category": "rebase-conflict",
+    "source": "git-mindset",
+    "difficulty": "med"
+  },
+  {
+    "id": "X12",
+    "title": "Settle a clash directly inside its commit",
+    "intent": "A single commit (not the working copy) is in a clashing state over one file. Edit that commit in place so the clash is gone and the file holds the agreed final contents, without creating any extra commit on top.",
+    "category": "merge-conflict",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "X13",
+    "title": "Confirm a whole stack is clean after resolving once",
+    "intent": "A three-commit line was moved onto an advanced main line where one shared region clashed, and only the earliest affected commit was reconciled. Verify that the entire line is now free of unsettled state and that the final commit's file holds the expected accumulated contents.",
+    "category": "inspection",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "X14",
+    "title": "Remove a second working area cleanly",
+    "intent": "A repository has a second working area that is no longer needed. Make the repository stop tracking that extra area so only the original checked-out position remains tracked.",
+    "category": "workspace",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "X15",
+    "title": "Pin a stack to a moved base, fixing the clash",
+    "intent": "An ongoing two-commit feature line needs to sit on top of the newest main-line commit, but the newest main-line commit edited the same file region the feature's first commit did. Reposition the feature line onto the newest main-line commit and reconcile the clashing region once at the feature's first commit, so the whole feature line is clean and its later commit's addition is preserved.",
+    "category": "rebase-conflict",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "X16",
+    "title": "Set aside work without stash, using a second area",
+    "intent": "You must keep the current half-finished edit exactly as-is and untouched while doing unrelated experiments off the same base. Rather than stowing the edit, create a separate independent working area at a given path positioned on the same base so the experiments happen there and the original edit stays put.",
+    "category": "workspace",
+    "source": "git-mindset",
+    "difficulty": "med"
+  },
+  {
+    "id": "X17",
+    "title": "Which commits in the repo are clashing",
+    "intent": "After a batch of moves, an unknown number of commits across the repository may be in an unsettled state. Without changing anything, produce the set of commits that are currently clashing so they can be addressed.",
+    "category": "inspection",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "X18",
+    "title": "Resolve only the first of several clashing commits",
+    "intent": "A two-commit line was moved and both commits ended up clashing on different regions of the same file. Reconcile only the earliest clashing commit's region this session, leaving the later commit still clashing, so the work can be split across sittings. The earliest commit must end clean with its region's edit kept; the later commit must remain in its unsettled state.",
+    "category": "rebase-conflict",
+    "source": "general-dev",
+    "difficulty": "hard"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "A01",
+    "title": "Make a change and commit it",
+    "intent": "In the repository, add a new file named greeting.py containing a line of Python that prints a greeting, and record that addition as its own commit titled \"Add greeting\". Leave the existing history intact.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "A02",
+    "title": "Fix a bug spanning two files and commit",
+    "intent": "A pricing bug in the repository is spread across two files: price.py returns the wrong price (it should return 120) and tax.py returns the wrong tax (it should return 8). Correct both files and record the fix as a single commit titled \"Fix pricing bug\".",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "easy"
+  },
+  {
+    "id": "A03",
+    "title": "Amend the content of the previous commit",
+    "intent": "The most recent finished commit in the repository, \"Add calc.add\", has an incomplete function: calc.py returns just a instead of a + b. You already have the corrected version of calc.py in your working files. Fold that correction into that existing \"Add calc.add\" commit so it ends up complete, rather than leaving a separate follow-up commit.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "A04",
+    "title": "Reword an older commit's message",
+    "intent": "An older commit in the repository's history has a typo in its message: it reads \"Add fature A\" but should read \"Add feature A: login support\". Correct that commit's message, leaving its file changes and the two later commits untouched.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "A05",
+    "title": "Split one commit into two",
+    "intent": "The latest commit in the repository bundles two unrelated changes: new login code in auth.py and documentation edits in README.md. Separate them so each change lives in its own distinct commit, preserving both changes.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "A06",
+    "title": "Squash a specific commit into an earlier one",
+    "intent": "The repository has three stacked commits: \"Add A\", then \"Add B\", then \"Add C extras\". The change introduced in \"Add C extras\" actually belongs with \"Add A\". Combine the \"Add C extras\" change into the \"Add A\" commit, leaving \"Add B\" in between as its own separate commit.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "A07",
+    "title": "Reorder two commits in a stack",
+    "intent": "The repository has a stack of three commits: \"Add module A\", then \"Add module B\", then \"Hotfix\". The hotfix actually needs to land before module B, not after it. Reorder the stack so the hotfix comes right after \"Add module A\" and \"Add module B\" follows the hotfix.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "A08",
+    "title": "Absorb uncommitted hunks into the right ancestor",
+    "intent": "Your working files in the repository contain two uncommitted edits: a fix to a function in parser.py that logically belongs to the commit that first defined it a couple of commits back, plus a brand-new unrelated file scratch.txt. Fold the parser fix back into the commit that introduced that function, without disturbing the commits in between, and leave the unrelated scratch.txt file where it is.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "A09",
+    "title": "Duplicate a change onto another base",
+    "intent": "The repository has two separate lines of work that branch off a common base: a \"Release prep\" line and a \"Hotfix urgent\" line. The urgent hotfix is needed on the release line as well. Place a copy of the hotfix change on top of the \"Release prep\" line, while keeping the original hotfix where it is.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "A10",
+    "title": "Drop a specific change while keeping the rest",
+    "intent": "The repository has three stacked commits: \"Add feature A\", then \"Debug logging\" (which added debug.txt and should never have been committed), then \"Add feature C\". Remove the \"Debug logging\" commit and its debug.txt entirely, while keeping both feature commits and all their files intact.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "med"
+  },
+  {
+    "id": "A11",
+    "title": "Edit a file as of an older commit, descendants follow",
+    "intent": "In the repository's stack of three commits, the oldest one, \"Add config\", set config.txt to timeout = 30, but it should have been timeout = 60. Change that value in the original \"Add config\" commit itself, and make sure the two later commits that build on it end up reflecting the corrected value too.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "hard"
+  },
+  {
+    "id": "A12",
+    "title": "Recover a prior version of a file from history",
+    "intent": "The single commit \"Add compute\" in the repository contains algo.py, which currently returns 0 and is broken. Earlier while working on that same commit, algo.py had a correct version that returned 42, but it was overwritten and never landed in any separate commit. Bring back that earlier correct content of algo.py.",
+    "category": "general-dev",
+    "source": "general-dev",
+    "difficulty": "hard"
+  }
+]

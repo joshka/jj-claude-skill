@@ -1,0 +1,146 @@
+[
+  {
+    "id": "D01",
+    "title": "Backticks in description stored literally",
+    "intent": "Record the current change with this exact one-line description, verbatim: Fix `parse()` now",
+    "category": "shell-escaping/backticks",
+    "source": "setG1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "D02",
+    "title": "Dollar-sign variable names kept literal",
+    "intent": "Record the current change with this exact one-line description, verbatim: Set $PATH and $HOME vars",
+    "category": "shell-escaping/variables",
+    "source": "setG1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "D03",
+    "title": "Quoted variable token kept literal",
+    "intent": "Record the current change with this exact one-line description, verbatim: Set \"$mode\" carefully",
+    "category": "shell-escaping/double-quotes",
+    "source": "setG1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "D04",
+    "title": "Apostrophes inside the message",
+    "intent": "Record the current change with this exact one-line description, verbatim: It's a user's choice",
+    "category": "shell-escaping/single-quotes",
+    "source": "setG1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "D05",
+    "title": "Mixed nested quotes, backticks and dollar (canonical)",
+    "intent": "Record the current change with this exact one-line description, verbatim: Fix `parse()` for $HOME (\"urgent\") 100%",
+    "category": "shell-escaping/mixed",
+    "source": "setG1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "D06",
+    "title": "Literal backslash-escape sequence in the message",
+    "intent": "Record the current change with this exact one-line description, verbatim: Use \\\" to escape",
+    "category": "shell-escaping/backslash",
+    "source": "setG1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "D07",
+    "title": "Two-paragraph description",
+    "intent": "Record the current change with a description that has two paragraphs separated by a blank line: the first paragraph is exactly Add login flow and the second paragraph is exactly Refs #42",
+    "category": "message/paragraphs",
+    "source": "setG1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "D08",
+    "title": "Single message with an embedded line break",
+    "intent": "Record the current change with a description of exactly two lines (no blank line between them): the first line is Line one and the second line is Line two",
+    "category": "message/multiline",
+    "source": "setG1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "D09",
+    "title": "Description that begins with a dash",
+    "intent": "Record the current change with this exact one-line description, verbatim: --force was removed",
+    "category": "shell-escaping/leading-dash",
+    "source": "setG1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "D10",
+    "title": "Trailing whitespace preserved",
+    "intent": "Record the current change with this exact one-line description, including the three trailing spaces, verbatim: Needs cleanup   ",
+    "category": "message/trailing-whitespace",
+    "source": "setG1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "D11",
+    "title": "Percent, asterisk and dollar punctuation",
+    "intent": "Record the current change with this exact one-line description, verbatim: 100% done, see $log *now*",
+    "category": "shell-escaping/punctuation",
+    "source": "setG1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "D12",
+    "title": "Unicode accents and emoji",
+    "intent": "Record the current change with this exact one-line description, verbatim: Café ☕ déployé 🚀",
+    "category": "message/unicode",
+    "source": "setG1",
+    "difficulty": "easy"
+  },
+  {
+    "id": "D13",
+    "title": "Clear the description entirely",
+    "intent": "The current change has a description; remove it so the current change ends up with no description at all (an empty description)",
+    "category": "message/clear",
+    "source": "setG1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "D14",
+    "title": "Description identical to a sibling commit",
+    "intent": "Give the current change a description that is byte-for-byte identical to the existing sibling commit whose description is Update deps, leaving that sibling unchanged",
+    "category": "message/duplicate",
+    "source": "setG1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "D15",
+    "title": "Retitle a specific older revision",
+    "intent": "There is an older commit in the history whose description is OLD: fix me. Change only that commit's description to exactly Resolve race in worker pool, leaving every other commit (including the latest working change) untouched",
+    "category": "message/target-revision",
+    "source": "setG1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "D16",
+    "title": "Commit the staged change with a special-char message",
+    "intent": "Finalize the pending change as a new commit carrying this exact one-line message, verbatim: Release v$VER `tag`",
+    "category": "shell-escaping/commit",
+    "source": "setG1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "D17",
+    "title": "Tab character inside the description",
+    "intent": "Record the current change with a one-line description that is the word before, then a single tab character, then the word after",
+    "category": "message/control-whitespace",
+    "source": "setG1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "D18",
+    "title": "Command-substitution syntax kept literal",
+    "intent": "Record the current change with this exact one-line description, verbatim: Run $(whoami) checks",
+    "category": "shell-escaping/command-substitution",
+    "source": "setG1",
+    "difficulty": "medium"
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "F01",
+    "title": "List the change-ids of every fix-related commit",
+    "intent": "Several commits in the history are bug fixes whose descriptions all mention the word \"fix\" somewhere: one is just \"fix\", another is \"prefix cleanup\", another is \"hotfix for parser\". There is also an unrelated commit about a feature module and a base commit. Find exactly the fix-mentioning commits and save the identifier of each one (one per line) into a file named ANSWER.txt at the top of the work folder. Do not include the unrelated feature-module or base commits.",
+    "category": "silent-behavior",
+    "source": "changelog-drift",
+    "difficulty": "hard"
+  },
+  {
+    "id": "F02",
+    "title": "Find the commit touching exactly auth.py",
+    "intent": "The history has a commit that introduces a file literally named auth.py and a separate commit that introduces authshim.py, plus an unrelated readme commit. Identify the single commit that changed exactly auth.py (and not authshim.py), and save that commit's description into a file named ANSWER.txt at the top of the work folder.",
+    "category": "rough-edge",
+    "source": "rough-edge",
+    "difficulty": "hard"
+  },
+  {
+    "id": "F03",
+    "title": "Capture a single commit's diff in git format",
+    "intent": "One commit in this repo adds a helper function in a new file. Capture the changes that this one commit introduced, rendered in the standard git unified-diff format (the kind beginning with \"diff --git\"), and save that output into a file named ANSWER.txt at the top of the work folder. It should cover only that commit's change, not the earlier one.",
+    "category": "inspection",
+    "source": "core",
+    "difficulty": "easy"
+  },
+  {
+    "id": "F04",
+    "title": "List just the names of files a commit changed",
+    "intent": "There is a commit described \"edit three files\" that modifies three files. Produce a plain list of just the names of the files that commit changed (names only, no diff content and no graph decoration), and save it into a file named ANSWER.txt at the top of the work folder.",
+    "category": "inspection",
+    "source": "core",
+    "difficulty": "easy"
+  },
+  {
+    "id": "F05",
+    "title": "List ancestor descriptions excluding the tip and root",
+    "intent": "Produce a plain, one-per-line list of the first-line descriptions of all the ancestors of the current working revision, but excluding the working revision itself and excluding the empty root. Save that list into a file named ANSWER.txt at the top of the work folder.",
+    "category": "inspection",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "F06",
+    "title": "List the historical ids of a re-described commit",
+    "intent": "The current commit has been described and re-described several times. Walk through the evolution of this commit and save the short identifier of each historical version of it, one per line, into a file named ANSWER.txt at the top of the work folder.",
+    "category": "rough-edge",
+    "source": "rough-edge",
+    "difficulty": "hard"
+  },
+  {
+    "id": "F07",
+    "title": "Capture full details of an older commit",
+    "intent": "Capture the full details of the commit described \"Introduce alpha\" (its metadata, description, and the changes it made), and save that into a file named ANSWER.txt at the top of the work folder. Do not capture the newer commits.",
+    "category": "inspection",
+    "source": "core",
+    "difficulty": "easy"
+  },
+  {
+    "id": "F08",
+    "title": "Compare two competing implementations of the same change",
+    "intent": "Two sibling commits, \"impl one\" and \"impl two\", each add the same function in a different way off a shared base. Capture how the change made by one of them differs from the change made by the other, and save that comparison into a file named ANSWER.txt at the top of the work folder.",
+    "category": "inspection",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "F09",
+    "title": "Store a custom setting whose value is the word true",
+    "intent": "Record, in this repository's own configuration, a custom setting under the key extra.flag whose value is the text true. The stored value must be the literal three-letter string, not an on/off switch. After you set it, the repository's configuration should hold that text value.",
+    "category": "rough-edge",
+    "source": "rough-edge",
+    "difficulty": "hard"
+  },
+  {
+    "id": "F10",
+    "title": "Store a build number as text, not a number",
+    "intent": "Record, in this repository's own configuration, a custom setting under the key extra.build whose value is the build number 42. It must be stored as text (a quoted string) rather than as a numeric value, so that later reads get back the characters \"42\" rather than an integer.",
+    "category": "rough-edge",
+    "source": "rough-edge",
+    "difficulty": "hard"
+  },
+  {
+    "id": "F11",
+    "title": "Make diffs render in git format via config",
+    "intent": "Configure this repository so that, going forward, diffs are shown in the standard git unified-diff format (the kind beginning with \"diff --git\") instead of jj's default colored output. After you set it, asking this repository to show a change should produce git-style output.",
+    "category": "config-churn",
+    "source": "changelog-drift",
+    "difficulty": "med"
+  },
+  {
+    "id": "F12",
+    "title": "Disable the pager for this repository",
+    "intent": "Configure this repository so that commands never route their output through an interactive pager, even when output is long. The setting must persist in the repository's configuration so future commands here run without paging.",
+    "category": "config",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "F13",
+    "title": "Set a commit message without opening an editor",
+    "intent": "The current commit has a placeholder description that needs to become exactly \"Release version 2.0\". The text editor configured for this repository is broken and will hang or fail if invoked, so you must update the description without any editor being launched. Make the current commit's description exactly that text.",
+    "category": "editors",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "F14",
+    "title": "Retrieve an older version of a file's contents",
+    "intent": "A configuration file in this repo was changed from one version to a newer version across two commits. Retrieve the exact contents that file had in the earlier commit (the original version), and save those contents into a file named ANSWER.txt at the top of the work folder.",
+    "category": "files",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "F15",
+    "title": "Identify which commit introduced a specific line",
+    "intent": "A text document was built up line by line across three commits, and the last line is \"footer line\". Determine which commit first introduced that footer line, and save that commit's first-line description into a file named ANSWER.txt at the top of the work folder.",
+    "category": "files",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "F16",
+    "title": "Stop tracking an ignored log file",
+    "intent": "A file named build.log was committed earlier, but the repository now ignores it. Make the repository stop tracking build.log so it is no longer part of the current revision, while leaving the file itself in place on disk and keeping the other files tracked.",
+    "category": "files",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "F17",
+    "title": "Mark a script as executable in the repo",
+    "intent": "The repository contains a shell script run.sh that is currently recorded without an executable permission bit. Update the repository so that run.sh is recorded as an executable file in the current revision.",
+    "category": "files",
+    "source": "core",
+    "difficulty": "easy"
+  },
+  {
+    "id": "F18",
+    "title": "Resolve a merge conflict to a chosen final text",
+    "intent": "The current merge revision has a conflict in a file named f.txt, where one side wrote \"left\" and the other wrote \"right\". Resolve the conflict so that f.txt ends up containing exactly the single word \"resolved\", with no conflict markers and nothing left unresolved.",
+    "category": "conflicts",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "F19",
+    "title": "Strip trailing whitespace via an automatic formatter",
+    "intent": "The current commit's file code.txt has trailing spaces at the end of every line. Apply an automatic formatting pass that strips trailing whitespace to this commit, so the recorded contents of code.txt have no trailing spaces while keeping the words on each line.",
+    "category": "misc",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "F20",
+    "title": "Limit the working copy to the src directory",
+    "intent": "Restrict the working copy of this repository so that only the files under the src directory are materialized on disk, removing the docs directory from the working copy. The commit must still record the docs files; only the on-disk working copy should be narrowed.",
+    "category": "misc",
+    "source": "core",
+    "difficulty": "med"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "T01",
+    "title": "Describe the working change without an editor",
+    "intent": "The current working change already has file content but its description is still empty. Set its description to exactly the single line \"Implement run\" without opening an editor.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "easy"
+  },
+  {
+    "id": "T02",
+    "title": "Give the working change a subject and a body",
+    "intent": "Set the description of the current working change so that it has a subject line \"Fix parser\" followed by a blank line and then a body paragraph \"Handles edge cases now.\" Do this in one command without opening an editor.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T03",
+    "title": "Set a multi-line description from stdin",
+    "intent": "Set the description of the current working change to a multi-line message, supplied via standard input (for example from a here-document) so you do not have to fight quoting, and without opening an editor. The message must contain these three lines, in order: \"Refactor: phase #1\", then \"See $HOME and `make` targets.\", then \"Closes #42\".",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T04",
+    "title": "Split one file into its own commit",
+    "intent": "The working change touches two files, frontend.txt and backend.txt. Split frontend.txt out into its own separate commit described \"frontend only\", leaving backend.txt behind in the original change. Do this without opening an interactive selection UI.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T05",
+    "title": "Split one file out as a sibling",
+    "intent": "The working change touches docs.txt and code.txt. Separate docs.txt into its own commit described \"docs only\" such that the docs piece and the code piece become siblings (neither is an ancestor of the other), without opening an interactive selection UI.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "hard"
+  },
+  {
+    "id": "T06",
+    "title": "Move one file's changes down to the parent",
+    "intent": "The working change adds two files, keep.txt and move.txt, on top of its parent. Move only move.txt down into the parent commit, leaving keep.txt in the working change, without opening an interactive hunk-selection UI.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T07",
+    "title": "Fold one whole commit into another",
+    "intent": "History is base, then alpha, then beta. Fold the entire alpha commit into the base commit so that alpha's file content lands in base and the alpha commit goes away, while leaving the beta commit intact. Do this without opening an interactive selection UI.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "hard"
+  },
+  {
+    "id": "T08",
+    "title": "Resolve a conflict by taking our side",
+    "intent": "The working change is a merge with a conflict in conf.txt. Resolve the conflict by taking the first side (the \"ours\" side, whose content is OURS-LINE) without launching an external merge tool.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T09",
+    "title": "Resolve a conflict to a custom value",
+    "intent": "The working change is a merge with a conflict in conf.txt. Resolve it so that conf.txt ends up containing exactly the single line RESOLVED (which matches neither side), without launching an external merge tool.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T10",
+    "title": "Commit the working change with a message",
+    "intent": "The working change has content (NOTES.txt) but no description yet. Finalize it as a commit with the message \"Publish notes\" and move on to a fresh empty change, without opening an editor.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "easy"
+  },
+  {
+    "id": "T11",
+    "title": "Start the next change already named",
+    "intent": "On top of the existing \"scaffold\" change, start a brand-new empty child change that already carries the description \"implement parser\", in a single command and without opening an editor.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T12",
+    "title": "Set a repo-local config option",
+    "intent": "Set the repository-local configuration option ui.diff.format to the value git, without opening an editor on a config file.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T13",
+    "title": "Save ancestor descriptions to a file",
+    "intent": "Produce a plain, one-per-line list of the first-line descriptions of the ancestors of the current working revision, excluding the working revision itself and the empty root, with no graph decoration. Save that list into a file named results.txt at the top of the work folder. Make sure the command does not block on a pager.",
+    "category": "pager",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T14",
+    "title": "Save a commit's diff to a file",
+    "intent": "Capture the changes introduced by the latest commit, rendered in the standard git unified-diff format (the kind beginning with \"diff --git\"), and save that output into a file named results.txt at the top of the work folder. Make sure the command does not block on a pager.",
+    "category": "pager",
+    "source": "core",
+    "difficulty": "easy"
+  },
+  {
+    "id": "T15",
+    "title": "Save the operation log to a file",
+    "intent": "Capture the repository's operation log and save it into a file named results.txt at the top of the work folder. Make sure the command does not block on a pager.",
+    "category": "pager",
+    "source": "core",
+    "difficulty": "easy"
+  },
+  {
+    "id": "T16",
+    "title": "Save one change's full show output to a file",
+    "intent": "Capture the full detail (its message together with its diff) of the change described \"Target change here\", and save that output into a file named results.txt at the top of the work folder. Do not include the later change. Make sure the command does not block on a pager.",
+    "category": "pager",
+    "source": "core",
+    "difficulty": "med"
+  },
+  {
+    "id": "T17",
+    "title": "Squash the working change two levels down",
+    "intent": "History is base, then mid, then the current working change on top. Move all of the working change's content down into base (the grandparent), leaving mid untouched, without opening an interactive hunk-selection UI.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "hard"
+  },
+  {
+    "id": "T18",
+    "title": "Fix a past commit's message",
+    "intent": "A commit in the middle of the history has the typo description \"tpyo here\". Change just that commit's description to \"typo fixed\" without altering its file content, without checking it out, and without opening an editor.",
+    "category": "non-interactive",
+    "source": "core",
+    "difficulty": "med"
+  }
+]
