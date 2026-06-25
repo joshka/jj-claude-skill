@@ -89,6 +89,23 @@ prepended (the ablation/treatment arm), or it's cut. This caught a bad rule — 
 gets right (branches→bookmarks, `jj git init`, rebase/squash/split, conflicts) get
 **no** line — verified, not assumed.
 
+### In the realistic config — skill + help — the skill is strictly additive
+
+The table above *forbids* help, to test the skill alone. In real use help is also
+available, and the two compose: the skill pre-empts the common traps (so help is rarely
+consulted) and help backstops whatever the fixed skill doesn't cover. On each model's
+fumbled scenarios, **skill+help beats help-alone on every axis**:
+
+| model | success: help → skill+help | round-trips | help-reads/scn |
+|-------|----------------------------|-------------|----------------|
+| Opus | 25/28 → **28/28** | 6.75 → 5.64 | 1.14 → 0.11 |
+| Sonnet | 75/80 → **79/80** | 9.20 → 7.35 | 1.10 → 0.11 |
+| Haiku | 118/134 → **125/134** | 16.95 → 14.75 | 2.15 → 0.49 |
+
+Tokens are neutral-to-lower (Haiku −10%). So the skill doesn't *replace* help; it
+*reduces dependence* on it — fewer round-trips, far fewer help detours, equal-or-better
+success, for every model. (Full A/B/C breakdown + token accounting: docs/15 §4.)
+
 Crucially: **the skill is the operator's responsibility, not jj's.** It's post-training
 context the user supplies to their agent. The experiment produced three tiers because
 the three models need different amounts of it (Opus ~10 lines; Haiku the full git→jj
